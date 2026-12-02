@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Página não encontrada | Quiwi Studio</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/legal.css" />
+    <style>
+      body { min-height: 100svh; display: grid; place-items: center; background: var(--semente); color: var(--nevoa); text-align: center; padding: 24px; }
+      .nf img { width: 96px; height: 96px; margin: 0 auto 28px; display: block; animation: gira 6s ease-in-out infinite; }
+      .nf h1 { font-size: clamp(3rem, 12vw, 7rem); margin: 0; color: #F4FBEE; }
+      .nf h1 span { color: var(--kiwi); }
+      .nf p { color: rgba(232, 246, 220, .72); max-width: 40ch; margin: 14px auto 32px; }
+      .nf a { display: inline-block; padding: 15px 26px; border-radius: 999px; background: var(--kiwi); color: var(--semente); font-weight: 600; text-decoration: none; }
+      @keyframes gira { 50% { transform: rotate(-12deg) translateY(-6px); } }
+    </style>
+  </head>
+  <body>
+    <main class="nf">
+      <img src="/favicon.svg" alt="" />
+      <p class="rotulo">Erro 404</p>
+      <h1>Essa peça <span>não existe.</span></h1>
+      <p>A página que você procurou não foi encontrada. Que tal voltar e ver as que já ganharam forma?</p>
+      <a href="/">Voltar para a Quiwi</a>
+    </main>
+  </body>
+</html>
