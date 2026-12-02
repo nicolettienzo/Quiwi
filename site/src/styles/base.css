@@ -1,0 +1,198 @@
+/* ============================================================
+   QUIWI STUDIO — Sistema visual
+   Paleta inspirada na anatomia do kiwi:
+   semente (quase preto) · polpa (verdes) · miolo (creme) · casca
+   ============================================================ */
+:root {
+  /* Semente / sombras */
+  --semente: #0A1505;
+  --tinta: #12240A;
+  --floresta: #234512;
+  /* Polpa */
+  --musgo: #3B6E1D;
+  --folha: #57A02B;
+  --broto: #86C65C;
+  --lima: #BCE29F;
+  --nevoa: #E8F6DC;
+  /* Marca */
+  --kiwi: #1BC404;
+  --kiwi-vivo: #2FDB17;
+  --kiwi-escuro: #129A02;
+  /* Miolo (claros quentes) */
+  --miolo: #F6F4EA;
+  --miolo-2: #EDEAD9;
+  --miolo-3: #E2DEC8;
+  /* Acento dourado (kiwi gold) */
+  --ouro: #DCEB5F;
+  /* Casca */
+  --casca: #8B6A45;
+
+  --texto-claro: #E8F6DC;
+  --texto-claro-2: rgba(232, 246, 220, 0.66);
+  --texto-escuro: #12240A;
+  --texto-escuro-2: #4E5E44;
+  --linha-clara: rgba(188, 226, 159, 0.14);
+  --linha-escura: rgba(18, 36, 10, 0.1);
+
+  --f-display: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+  --f-texto: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-suave: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --largura: 1240px;
+  --margem: clamp(16px, 4vw, 40px);
+  --raio: 28px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.travado { overflow: hidden; }
+body {
+  margin: 0;
+  background: var(--semente);
+  color: var(--texto-escuro);
+  font-family: var(--f-texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img, svg, canvas { display: block; max-width: 100%; }
+h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
+h1, h2, h3, h4 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  font-optical-sizing: auto;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+::selection { background: var(--kiwi); color: var(--semente); }
+:focus-visible { outline: 2px solid var(--kiwi); outline-offset: 3px; border-radius: 8px; }
+
+html::-webkit-scrollbar { width: 10px; }
+html::-webkit-scrollbar-track { background: var(--semente); }
+html::-webkit-scrollbar-thumb { background: var(--musgo); border-radius: 10px; border: 2px solid var(--semente); }
+
+/* Granulado sutil sobre todo o site (textura de papel/impressão) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.pular {
+  position: fixed; left: 16px; top: -60px; z-index: 300;
+  background: var(--kiwi); color: var(--semente);
+  padding: 10px 18px; border-radius: 999px; font-weight: 600;
+  transition: top 0.2s;
+}
+.pular:focus { top: 16px; }
+
+.wrap { width: 100%; max-width: var(--largura); margin-inline: auto; padding-inline: var(--margem); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.so-estreito { display: none; }
+@media (max-width: 860px) {
+  .so-largo { display: none; }
+  .so-estreito { display: inline; }
+}
+
+/* ---------- Logo ---------- */
+.logo__simbolo { fill: var(--kiwi); }
+.logo__texto { fill: currentColor; }
+.semente-madura { fill: var(--ouro); }
+
+/* ---------- Texto revelado (máscara) ---------- */
+.mascara { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.mascara__in { display: inline-block; will-change: transform; }
+.destaque { color: var(--kiwi); }
+[data-tema="claro"] .destaque { color: var(--kiwi-escuro); }
+
+/* ---------- Rótulo de seção (estilo editorial/técnico) ---------- */
+.rotulo {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--f-mono); font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.rotulo__num { opacity: 0.5; }
+.rotulo__ponto {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--kiwi); box-shadow: 0 0 0 4px rgba(27, 196, 4, 0.18);
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  height: 56px; padding: 0 10px 0 26px;
+  border-radius: 999px;
+  font-family: var(--f-texto); font-weight: 600; font-size: 1rem; letter-spacing: -0.01em;
+  white-space: nowrap; isolation: isolate; overflow: hidden;
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.botao__seta {
+  display: grid; place-items: center;
+  width: 38px; height: 38px; border-radius: 50%;
+  transition: transform 0.5s var(--ease-expo);
+}
+.botao__seta svg { width: 16px; height: 16px; }
+.botao:hover .botao__seta { transform: rotate(-45deg); }
+.botao--sem-seta { padding: 0 26px; }
+
+/* Brilho que atravessa o botão */
+.botao::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease-expo);
+}
+.botao:hover::after { transform: translateX(120%); }
+
+.botao--kiwi {
+  background: var(--kiwi); color: var(--semente);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 -2px 0 rgba(0, 0, 0, 0.12) inset, 0 12px 32px -12px rgba(27, 196, 4, 0.7);
+}
+.botao--kiwi .botao__seta { background: var(--semente); color: var(--kiwi); }
+.botao--kiwi:hover { background: var(--kiwi-vivo); }
+
+.botao--escuro { background: var(--semente); color: var(--nevoa); }
+.botao--escuro .botao__seta { background: var(--kiwi); color: var(--semente); }
+
+.botao--vidro {
+  color: var(--nevoa);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.botao--vidro .botao__seta { background: rgba(232, 246, 220, 0.12); }
+.botao--vidro:hover { background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.07)); }
+
+/* ---------- Vidro líquido (base) ---------- */
+.vidro {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 20px 50px -20px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,133 @@
+/* ============================================================
+   Tela de carregamento — "a fatia do kiwi"
+   ============================================================ */
+.carregador {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--semente);
+  color: var(--nevoa);
+}
+
+.carregador__brilho {
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(circle 42vmax at 50% 48%, rgba(27, 196, 4, 0.3), transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, rgba(59, 110, 29, 0.35), transparent 70%);
+  pointer-events: none;
+}
+
+/* Chão de viewport 3D em perspectiva, "andando" em direção à câmera */
+.carregador__chao {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -6%;
+  height: 52%;
+  background-image:
+    linear-gradient(rgba(87, 160, 43, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(87, 160, 43, 0.28) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(520px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%, #000 70%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 45%, #000 70%, transparent 100%);
+  animation: chao-andando 1.6s linear infinite;
+  pointer-events: none;
+}
+@keyframes chao-andando {
+  to { background-position: 0 64px, 0 0; }
+}
+
+.carregador__ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(18px, 3vw, 36px);
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto-claro-2);
+  pointer-events: none;
+}
+.carregador__topo,
+.carregador__base {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.carregador__log {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 1.6em;
+  overflow: hidden;
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--lima);
+}
+.carregador__prompt { color: var(--kiwi); }
+.carregador__cursor {
+  width: 7px;
+  height: 15px;
+  background: var(--kiwi);
+  animation: piscar 1s steps(1) infinite;
+}
+@keyframes piscar { 50% { opacity: 0; } }
+
+.carregador__pct {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: clamp(3.2rem, 9vw, 6.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: var(--nevoa);
+  text-transform: none;
+}
+.carregador__pct small {
+  font-size: 0.28em;
+  letter-spacing: 0;
+  color: var(--kiwi);
+  margin-left: 6px;
+  vertical-align: top;
+}
+
+.carregador__palco {
+  position: relative;
+  width: min(560px, 80vw);
+}
+.carregador__logo svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.carregador__corpo { fill: var(--kiwi); stroke: var(--kiwi); stroke-width: 1.1; }
+.carregador__semente { fill: var(--semente); }
+.carregador__cauda { fill: var(--kiwi); }
+.carregador__onda { stroke: var(--kiwi); }
+.carregador__letra { fill: var(--miolo); }
+
+.carregador__barra {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--folha), var(--kiwi), var(--ouro));
+  transform-origin: 0 50%;
+  box-shadow: 0 0 24px rgba(27, 196, 4, 0.8);
+}
+
+@media (max-width: 600px) {
+  .carregador__topo span:last-child { display: none; }
+  .carregador__log { font-size: 0.74rem; }
+}

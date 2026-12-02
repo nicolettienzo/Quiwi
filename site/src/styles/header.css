@@ -1,0 +1,222 @@
+/* ============================================================
+   Cabeçalho — pílula de vidro líquido
+   ============================================================ */
+.cab {
+  --cab-texto: var(--nevoa);
+  --cab-texto-2: rgba(232, 246, 220, 0.72);
+  --cab-tinta: rgba(30, 60, 16, 0.32);
+  --cab-tinta-2: rgba(10, 21, 5, 0.18);
+  --cab-gota: rgba(255, 255, 255, 0.1);
+  --cab-aro: rgba(255, 255, 255, 0.55);
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-inline: 14px;
+  pointer-events: none;
+}
+.cab[data-tema-cab="claro"] {
+  --cab-texto: var(--tinta);
+  --cab-texto-2: rgba(18, 36, 10, 0.68);
+  --cab-tinta: rgba(255, 255, 255, 0.5);
+  --cab-tinta-2: rgba(246, 244, 234, 0.28);
+  --cab-gota: rgba(18, 36, 10, 0.07);
+  --cab-aro: rgba(255, 255, 255, 0.95);
+}
+.cab__filtro { position: absolute; width: 0; height: 0; pointer-events: none; }
+
+.cab__barra {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 1160px;
+  height: 68px;
+  margin-inline: auto;
+  padding: 0 8px 0 22px;
+  color: var(--cab-texto);
+  pointer-events: auto;
+  transition: height 0.5s var(--ease-expo), max-width 0.6s var(--ease-expo), color 0.4s;
+}
+.cab[data-compacto] .cab__barra { height: 60px; max-width: 1060px; }
+
+/* O vidro em si */
+.cab__vidro {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--cab-tinta), var(--cab-tinta-2));
+  backdrop-filter: blur(18px) saturate(180%) brightness(1.04);
+  -webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.04);
+  box-shadow:
+    inset 0 1px 0.5px var(--cab-aro),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 -14px 24px -16px rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(0, 0, 0, 0.12),
+    0 18px 40px -18px rgba(0, 0, 0, 0.45);
+  transition: background 0.5s, box-shadow 0.5s;
+}
+/* Refração real (Chromium) */
+.cab__vidro--refrata {
+  backdrop-filter: url(#vidro-liquido) blur(6px) saturate(190%) brightness(1.06);
+}
+/* Aro de luz (borda com brilho nas quinas) */
+.cab__vidro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0.08) 28%,
+    rgba(255, 255, 255, 0.02) 60%,
+    rgba(255, 255, 255, 0.5)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+/* Reflexo especular que segue o cursor */
+.cab__reflexo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(220px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.cab__barra:hover .cab__reflexo { opacity: 1; }
+
+/* Logo */
+.cab__marca { display: block; flex: none; margin-right: auto; }
+.cab__logo { width: 118px; aspect-ratio: 349.24 / 101.09; color: var(--cab-texto); transition: color 0.4s; }
+.cab__logo svg { width: 100%; height: 100%; overflow: visible; }
+
+/* Links com gota de vidro */
+.cab__links { display: flex; align-items: center; gap: 2px; }
+.cab__link {
+  position: relative;
+  display: block;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--cab-texto-2);
+  transition: color 0.3s;
+}
+.cab__link:hover,
+.cab__link--ativo { color: var(--cab-texto); }
+.cab__link-txt { position: relative; z-index: 1; }
+.cab__gota {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--cab-gota);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.06), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+.cab__link--ativo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--kiwi);
+}
+
+.cab__acoes { display: flex; align-items: center; gap: 8px; margin-left: 10px; }
+.cab__cta.botao { height: 48px; font-size: 0.92rem; padding-left: 20px; padding-right: 6px; gap: 10px; }
+.cab__cta .botao__seta { width: 36px; height: 36px; }
+.cab[data-compacto] .cab__cta.botao { height: 44px; }
+.cab[data-compacto] .cab__cta .botao__seta { width: 32px; height: 32px; }
+
+/* Botão do menu (celular) */
+.cab__menu-btn {
+  display: none;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--cab-gota);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.cab__menu-btn span {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  height: 1.8px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.5s var(--ease-expo), top 0.5s var(--ease-expo);
+}
+.cab__menu-btn span:first-child { top: 19px; }
+.cab__menu-btn span:last-child { top: 27px; }
+.cab__menu-btn[aria-expanded="true"] span:first-child { top: 23px; transform: rotate(45deg); }
+.cab__menu-btn[aria-expanded="true"] span:last-child { top: 23px; transform: rotate(-45deg); }
+
+/* Menu do celular */
+.menu-movel {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 120px var(--margem) calc(32px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(80% 50% at 90% 0%, rgba(27, 196, 4, 0.25), transparent 70%),
+    rgba(10, 21, 5, 0.92);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  color: var(--nevoa);
+}
+.menu-movel__nav li { display: block; }
+.menu-movel__nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 6px 0;
+  font-family: var(--f-display);
+  font-size: clamp(2.4rem, 11vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.menu-movel__nav a.ativo { color: var(--kiwi); }
+.menu-movel__num { font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0; color: var(--broto); font-weight: 400; }
+.menu-movel__base { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.menu-movel__redes { display: flex; gap: 12px; }
+.menu-movel__redes a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(232, 246, 220, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.menu-movel__redes svg { width: 20px; height: 20px; }
+
+@media (max-width: 960px) {
+  .cab__links { display: none; }
+  .cab__menu-btn { display: block; }
+  .cab__barra { padding-left: 18px; height: 62px; }
+  .cab[data-compacto] .cab__barra { height: 58px; }
+}
+@media (max-width: 560px) {
+  .cab { top: 10px; padding-inline: 10px; }
+  .cab__cta { display: none !important; }
+  .cab__logo { width: 104px; }
+  .cab__barra { padding-right: 7px; }
+}

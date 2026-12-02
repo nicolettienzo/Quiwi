@@ -1,0 +1,283 @@
+/* ============================================================
+   Depoimentos, dúvidas, chamada final, rodapé e WhatsApp
+   ============================================================ */
+
+/* ---------- Depoimentos ---------- */
+.depo { padding: clamp(90px, 11vw, 150px) 0; background: var(--miolo); color: var(--tinta); }
+.convite {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+  padding: clamp(28px, 5vw, 64px);
+  overflow: hidden;
+  overflow: clip;
+  border-radius: 36px;
+  background: var(--miolo-2);
+  box-shadow: inset 0 0 0 1px var(--linha-escura);
+}
+.convite__aspas { width: 64px; height: 48px; margin-bottom: 26px; }
+.convite__aspas path { fill: var(--kiwi); stroke: var(--kiwi-escuro); stroke-width: 1.2; }
+.convite__texto h3 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.02; letter-spacing: -0.04em; }
+.convite__texto p { max-width: 42ch; margin: 18px 0 30px; font-size: 1.05rem; color: var(--texto-escuro-2); }
+
+.baralho { position: relative; display: grid; place-items: center; height: 330px; }
+.baralho__carta {
+  position: absolute;
+  display: grid;
+  gap: 12px;
+  width: min(300px, 78%);
+  padding: 24px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 0 0 1px var(--linha-escura),
+    0 30px 60px -30px rgba(18, 36, 10, 0.45);
+}
+.baralho__carta--frente { z-index: 2; }
+.baralho__estrelas { display: flex; gap: 4px; margin-bottom: 6px; color: var(--kiwi); }
+.baralho__estrelas svg { width: 18px; height: 18px; }
+.baralho__linha {
+  display: block;
+  height: 10px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--miolo-2) 0%, var(--miolo-3) 40%, var(--miolo-2) 80%);
+  background-size: 200% 100%;
+  animation: brilho-esqueleto 1.8s linear infinite;
+}
+@keyframes brilho-esqueleto { to { background-position: -200% 0; } }
+.baralho__autor { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.baralho__avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--lima), var(--kiwi)); }
+.baralho__nome { font-weight: 600; font-size: 0.95rem; }
+
+.mural { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.mural__item {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--linha-escura), 0 30px 60px -40px rgba(18, 36, 10, 0.4);
+}
+.mural__item blockquote { font-size: 1.08rem; line-height: 1.55; }
+.mural__item figcaption { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+.mural__item figcaption span:last-child { display: grid; line-height: 1.3; }
+.mural__item small { color: var(--texto-escuro-2); }
+.mural__avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-family: var(--f-display);
+  font-weight: 600;
+  color: var(--kiwi);
+  background: var(--tinta);
+}
+
+/* ---------- Dúvidas ---------- */
+.duvidas { padding: clamp(40px, 6vw, 80px) 0 calc(9vw + clamp(110px, 12vw, 180px)); background: var(--miolo); color: var(--tinta); }
+.duvidas__grade { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(40px, 7vw, 110px); align-items: start; }
+.duvidas__lado { position: sticky; top: 120px; }
+.duvidas__ajuda { display: grid; gap: 6px; margin-top: 28px; color: var(--texto-escuro-2); }
+.duvidas__ajuda a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid var(--kiwi);
+  font-weight: 600;
+  color: var(--tinta);
+}
+.duvidas__ajuda svg { width: 16px; height: 16px; transition: transform 0.4s var(--ease-expo); }
+.duvidas__ajuda a:hover svg { transform: translateX(4px); }
+.duvida { border-top: 1px solid var(--linha-escura); }
+.duvida:last-child { border-bottom: 1px solid var(--linha-escura); }
+.duvida__titulo { font: inherit; letter-spacing: normal; line-height: inherit; }
+.duvida__pergunta {
+  display: grid;
+  grid-template-columns: 44px 1fr 40px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 26px 0;
+  text-align: left;
+}
+.duvida__num { font-family: var(--f-mono); font-size: 0.78rem; color: var(--texto-escuro-2); }
+.duvida__p {
+  font-family: var(--f-display);
+  font-weight: 560;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  transition: color 0.3s;
+}
+.duvida__pergunta:hover .duvida__p { color: var(--kiwi-escuro); }
+.duvida__icone {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--miolo-2);
+  transition: transform 0.5s var(--ease-expo), background 0.3s, color 0.3s;
+}
+.duvida__icone svg { width: 18px; height: 18px; }
+.duvida--aberta .duvida__icone { transform: rotate(45deg); background: var(--tinta); color: var(--kiwi); }
+.duvida__resposta { overflow: hidden; }
+.duvida__resposta p { max-width: 60ch; padding: 0 52px 28px 56px; font-size: 1.05rem; color: var(--texto-escuro-2); }
+
+/* ---------- Chamada final (corte diagonal estilo Stripe) ---------- */
+.final {
+  position: relative;
+  z-index: 1;
+  margin-top: -9vw;
+  padding: calc(9vw + clamp(90px, 10vw, 150px)) 0 clamp(100px, 12vw, 170px);
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+  color: var(--semente);
+  clip-path: polygon(0 9vw, 100% 0, 100% 100%, 0 100%);
+}
+.final__fundo { position: absolute; inset: 0; z-index: -2; }
+.final__simbolo {
+  position: absolute;
+  z-index: -1;
+  right: -6vw;
+  top: 16%;
+  width: min(52vw, 640px);
+  color: var(--semente);
+  opacity: 0.1;
+}
+.final__conteudo { display: flex; flex-direction: column; gap: 28px; }
+.final .rotulo { color: var(--semente); }
+.final .rotulo__ponto { background: var(--semente); box-shadow: 0 0 0 4px rgba(10, 21, 5, 0.15); }
+.final__titulo {
+  max-width: 12ch;
+  font-size: clamp(3rem, 8.6vw, 8.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  color: var(--semente);
+}
+.final__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.botao--contorno { color: var(--semente); box-shadow: inset 0 0 0 1.5px var(--semente); }
+.botao--contorno .botao__seta { background: var(--semente); color: var(--kiwi); }
+.botao--contorno:hover { background: rgba(10, 21, 5, 0.08); }
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  padding-top: clamp(70px, 9vw, 120px);
+  background: var(--semente);
+  color: var(--nevoa);
+}
+.rodape__grade { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
+.rodape__logo { width: 168px; color: var(--miolo); }
+.rodape__marca p { max-width: 32ch; margin-top: 20px; color: var(--texto-claro-2); }
+.rodape__col h4 {
+  margin-bottom: 18px;
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--broto);
+}
+.rodape__col ul { display: grid; gap: 10px; }
+.rodape__col a { color: var(--texto-claro-2); transition: color 0.25s; }
+.rodape__col a:hover { color: var(--nevoa); }
+/* Canais com ícone de cada rede */
+.rodape__col ul:has(.canal) { gap: 12px; }
+.canal { display: inline-flex; align-items: center; gap: 12px; }
+.canal__icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px -6px rgba(0, 0, 0, 0.6);
+  transition: transform 0.4s var(--ease-expo);
+}
+.canal__icone svg { width: 18px; height: 18px; }
+.canal:hover .canal__icone { transform: translateY(-2px) rotate(-6deg); }
+.canal__icone--tiktok { background: #000; }
+.canal__icone--tiktok svg { filter: drop-shadow(1.2px 0.8px 0 #FE2C55) drop-shadow(-1.2px -0.8px 0 #25F4EE); }
+.canal__icone--shopee { background: #EE4D2D; }
+.canal__icone--whatsapp { background: #25D366; }
+.canal__icone--email { background: var(--kiwi); color: var(--semente); }
+.canal__icone--instagram { background: radial-gradient(circle at 30% 110%, #FFD776 0%, #F77737 25%, #E1306C 55%, #833AB4 90%); }
+.canal__texto { white-space: nowrap; }
+.canal__seta { font-size: 0.85em; opacity: 0.6; }
+.rodape__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding-top: 22px;
+  padding-bottom: 22px;
+  border-top: 1px solid var(--linha-clara);
+  font-size: 0.88rem;
+}
+.rodape__legal a,
+.rodape__legal button { color: var(--texto-claro-2); transition: color 0.25s; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; }
+.rodape__legal a:hover,
+.rodape__legal button:hover { color: var(--nevoa); text-decoration-color: var(--kiwi); }
+.rodape__gigante { margin-top: 10px; padding-inline: var(--margem); }
+.rodape__gigante svg { width: 100%; height: auto; }
+.rodape__base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 22px;
+  padding-bottom: calc(26px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--linha-clara);
+  font-size: 0.88rem;
+  color: var(--texto-claro-2);
+}
+.rodape__base-links { display: flex; gap: 24px; }
+.rodape__base a:hover { color: var(--nevoa); }
+
+/* ---------- Botão flutuante do WhatsApp ---------- */
+.zap {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  height: 58px;
+  padding: 0 17px;
+  overflow: hidden;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 0.95rem;
+  background: var(--kiwi);
+  color: var(--semente);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 14px 30px -10px rgba(0, 0, 0, 0.5);
+}
+.zap__icone { flex: none; width: 24px; height: 24px; }
+.zap__texto { display: inline-block; overflow: hidden; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 860px) {
+  .convite { grid-template-columns: 1fr; }
+  .baralho { height: 290px; }
+  .duvidas__grade { grid-template-columns: 1fr; }
+  .duvidas__lado { position: static; }
+  .duvida__pergunta { grid-template-columns: 32px 1fr 36px; }
+  .duvida__resposta p { padding: 0 0 24px 44px; }
+  .rodape__grade { grid-template-columns: 1fr 1fr; }
+  .rodape__marca { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .rodape__grade { grid-template-columns: 1fr; }
+  .rodape__base { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}

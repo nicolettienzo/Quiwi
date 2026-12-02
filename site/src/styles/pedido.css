@@ -1,0 +1,188 @@
+/* ============================================================
+   Pedido — formulário em vidro sobre gradiente vivo
+   ============================================================ */
+.pedido {
+  position: relative;
+  padding: clamp(100px, 12vw, 170px) 0;
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--semente);
+  color: var(--nevoa);
+}
+.pedido__gradiente {
+  position: absolute;
+  z-index: -1;
+  top: 6%;
+  bottom: 6%;
+  right: -14%;
+  width: min(74%, 1000px);
+  overflow: hidden;
+  border-radius: 56px;
+  transform: skewY(-9deg);
+  -webkit-mask-image: radial-gradient(75% 70% at 58% 50%, #000 35%, transparent 100%);
+          mask-image: radial-gradient(75% 70% at 58% 50%, #000 35%, transparent 100%);
+}
+.gradiente-vivo { display: block; width: 100%; height: 100%; }
+.gradiente-vivo[data-sem-webgl] { background: linear-gradient(135deg, var(--semente), var(--kiwi) 50%, var(--folha)); }
+
+.pedido__grade {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(40px, 7vw, 110px);
+  align-items: start;
+}
+.pedido__texto { max-width: 40ch; margin-top: 24px; font-size: 1.1rem; color: var(--texto-claro-2); }
+.pedido__garantias { display: grid; gap: 18px; margin-top: 44px; }
+.pedido__garantias li { display: flex; align-items: flex-start; gap: 16px; }
+.pedido__garantia-icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: var(--kiwi);
+  background: rgba(232, 246, 220, 0.06);
+  box-shadow: inset 0 0 0 1px var(--linha-clara);
+}
+.pedido__garantia-icone svg { width: 20px; height: 20px; }
+.pedido__garantias strong { display: block; font-weight: 600; color: var(--nevoa); }
+.pedido__garantias li > span:last-child { font-size: 0.95rem; line-height: 1.5; color: var(--texto-claro-2); }
+
+.pedido__contatos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--linha-clara);
+  font-size: 0.95rem;
+  color: var(--texto-claro-2);
+}
+.pedido__contatos a { display: inline-flex; align-items: center; gap: 8px; color: var(--nevoa); font-weight: 500; transition: color 0.25s; }
+.pedido__contatos a:hover { color: var(--kiwi); }
+.pedido__contatos svg { width: 18px; height: 18px; color: var(--kiwi); }
+
+/* Formulário */
+.form {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  padding: clamp(22px, 3vw, 36px);
+  border-radius: 32px;
+  background: linear-gradient(180deg, rgba(18, 36, 10, 0.6), rgba(10, 21, 5, 0.74));
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 0 1px rgba(188, 226, 159, 0.14),
+    0 40px 80px -30px rgba(0, 0, 0, 0.7);
+}
+.form__cab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--linha-clara);
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lima);
+}
+.form__ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--kiwi); animation: pulsar 2.2s infinite; }
+.form__cab-id { margin-left: auto; color: var(--texto-claro-2); }
+
+.campo { position: relative; }
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 26px 18px 10px;
+  border: 1px solid rgba(188, 226, 159, 0.16);
+  border-radius: 16px;
+  outline: none;
+  resize: none;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--nevoa);
+  background: rgba(232, 246, 220, 0.05);
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+.campo textarea { min-height: 140px; padding-top: 32px; line-height: 1.5; }
+.campo label {
+  position: absolute;
+  left: 19px;
+  top: 18px;
+  font-size: 1.02rem;
+  color: var(--texto-claro-2);
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: transform 0.35s var(--ease-expo), color 0.3s;
+}
+.campo input:focus,
+.campo textarea:focus {
+  border-color: var(--kiwi);
+  background: rgba(232, 246, 220, 0.08);
+  box-shadow: 0 0 0 4px rgba(27, 196, 4, 0.16);
+}
+.campo input:focus + label,
+.campo input:not(:placeholder-shown) + label,
+.campo textarea:focus + label,
+.campo textarea:not(:placeholder-shown) + label {
+  transform: translateY(-10px) scale(0.76);
+  color: var(--broto);
+}
+.campo--erro input,
+.campo--erro textarea { border-color: #FF8A6B; }
+.campo__erro { display: block; margin-top: 6px; font-size: 0.85rem; color: #FFB29E; }
+.campo__dica { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 0.82rem; color: var(--texto-claro-2); }
+.campo__dica .campo__erro { margin: 0; }
+
+.opcoes { min-width: 0; margin: 0; padding: 0; border: 0; }
+.opcoes legend { margin-bottom: 12px; padding: 0; font-size: 0.92rem; font-weight: 500; color: var(--texto-claro-2); }
+.opcoes__lista { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcao {
+  position: relative;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--texto-claro-2);
+  background: rgba(232, 246, 220, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(188, 226, 159, 0.14);
+  transition: color 0.3s, box-shadow 0.3s;
+}
+.opcao:hover { color: var(--nevoa); box-shadow: inset 0 0 0 1px rgba(188, 226, 159, 0.36); }
+.opcao--ativa,
+.opcao--ativa:hover { color: var(--semente); }
+.opcao__gota {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--kiwi);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 16px -6px rgba(27, 196, 4, 0.7);
+}
+.opcao__txt { position: relative; z-index: 1; }
+.opcoes--segmentos .opcoes__lista {
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(232, 246, 220, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(188, 226, 159, 0.14);
+}
+.opcoes--segmentos .opcao { flex: 1; padding: 10px 8px; white-space: nowrap; font-size: 0.86rem; background: none; box-shadow: none; }
+
+.form__enviar.botao { width: 100%; height: 60px; margin-top: 4px; justify-content: space-between; }
+.form__nota { margin-top: -6px; text-align: center; font-size: 0.85rem; color: var(--texto-claro-2); }
+
+@media (max-width: 960px) {
+  .pedido__grade { grid-template-columns: 1fr; }
+  .pedido__gradiente { top: 34%; right: -20%; width: 130%; }
+}
+@media (max-width: 520px) {
+  .opcoes--segmentos .opcoes__lista { flex-wrap: wrap; border-radius: 22px; }
+  .opcoes--segmentos .opcao { flex: 1 1 45%; }
+}
