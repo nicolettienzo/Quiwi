@@ -1,0 +1,13 @@
+# Dependências (são instaladas de novo com "npm install")
+node_modules/
+
+# Resultado do build (o Cloudflare gera sozinho)
+dist/
+
+# Arquivos locais
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+.claude/settings.local.json
