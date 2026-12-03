@@ -7,7 +7,7 @@ import Faixas from "./components/Faixas";
 import Manifesto from "./components/Manifesto";
 import Lojas from "./components/Lojas";
 import Processo from "./components/Processo";
-import Pedido from "./components/Pedido";
+import Sobre from "./components/Sobre";
 import Depoimentos from "./components/Depoimentos";
 import Duvidas from "./components/Duvidas";
 import ChamadaFinal from "./components/ChamadaFinal";
@@ -51,9 +51,9 @@ export default function App() {
           <Hero pronto={pronto} />
           <Faixas />
           <Manifesto />
-          <Lojas />
+          <Sobre />
           <Processo />
-          <Pedido />
+          <Lojas />
           <Depoimentos />
           <Duvidas />
           <ChamadaFinal />

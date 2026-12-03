@@ -2,6 +2,10 @@
    Depoimentos, dúvidas, chamada final, rodapé e WhatsApp
    ============================================================ */
 
+/* ---------- Gradiente vivo (WebGL) ---------- */
+.gradiente-vivo { display: block; width: 100%; height: 100%; }
+.gradiente-vivo[data-sem-webgl] { background: linear-gradient(135deg, var(--kiwi-escuro), var(--kiwi) 50%, var(--ouro)); }
+
 /* ---------- Depoimentos ---------- */
 .depo { padding: clamp(90px, 11vw, 150px) 0; background: var(--miolo); color: var(--tinta); }
 .convite {

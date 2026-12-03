@@ -4,8 +4,8 @@
     {
       "name": "quiwi",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "site", "run", "dev"],
-      "port": 5173
+      "runtimeArgs": ["--prefix", "site", "run", "dev", "--", "--port", "5174"],
+      "port": 5174
     },
     {
       "name": "quiwi-producao",

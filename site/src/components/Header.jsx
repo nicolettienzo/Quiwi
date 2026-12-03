@@ -118,8 +118,8 @@ function MenuMovel({ onFechar, ativo }) {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.6, delay: 0.5 }}
       >
-        <BotaoMagnetico href="#pedido" onClick={onFechar}>
-          Pedir projeto
+        <BotaoMagnetico href="#lojas" onClick={onFechar}>
+          Ver as lojas
         </BotaoMagnetico>
         <div className="menu-movel__redes">
           <a href={CONFIG.links.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok Shop"><IconeTikTok /></a>
@@ -267,8 +267,8 @@ export default function Header({ pronto }) {
             animate={pronto ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.9, ease: EASE, delay: 0.95 }}
           >
-            <BotaoMagnetico href="#pedido" className="cab__cta" forca={0.18}>
-              Pedir projeto
+            <BotaoMagnetico href="#lojas" className="cab__cta" forca={0.18}>
+              Ver lojas
             </BotaoMagnetico>
             <button
               className="cab__menu-btn"

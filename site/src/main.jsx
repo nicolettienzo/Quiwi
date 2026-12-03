@@ -7,7 +7,7 @@ import "./styles/loader.css";
 import "./styles/header.css";
 import "./styles/hero.css";
 import "./styles/secoes.css";
-import "./styles/pedido.css";
+import "./styles/sobre.css";
 import "./styles/fim.css";
 
 createRoot(document.getElementById("root")).render(

@@ -6,10 +6,10 @@ import { rolarParaY } from "../lib/rolagem";
 import { IconeCheck } from "./ui/Icones";
 
 const ETAPAS = [
-  { n: "01", titulo: "Ideia", modo: "Esboço", texto: "Você conta o que imagina e manda referências: fotos, desenhos, até um rabisco no guardanapo." },
-  { n: "02", titulo: "Orçamento", modo: "Malha", texto: "Analisamos o projeto e respondemos com proposta, prazo e valor. Sem compromisso." },
-  { n: "03", titulo: "Modelagem", modo: "Render", texto: "Criamos o modelo 3D e enviamos prévias. Você aprova cada detalhe antes da produção." },
-  { n: "04", titulo: "Entrega", modo: "Final", texto: "Peça finalizada, embalada com cuidado e enviada até você." },
+  { n: "01", titulo: "Ideia", modo: "Esboço", texto: "Tudo começa com observação: o que encanta, o que falta na sua estante e muito rabisco no caderno." },
+  { n: "02", titulo: "Modelagem", modo: "Malha", texto: "A ideia vira geometria no computador, com medidas pensadas para durar e encaixar perfeitamente." },
+  { n: "03", titulo: "Protótipo", modo: "Render", texto: "Testamos, ajustamos e refinamos cada curva até a peça ficar do jeito certo." },
+  { n: "04", titulo: "Na sua casa", modo: "Final", texto: "Aprovada, a peça chega às nossas lojas e vai até você embalada com cuidado." },
 ];
 
 // Posição do símbolo no palco (viewBox 400×400)
@@ -186,11 +186,11 @@ export default function Processo() {
     <section id="processo" className="processo" data-tema="escuro">
       <div className="wrap processo__cab">
         <div>
-          <Rotulo num="03">Projeto personalizado</Rotulo>
-          <TextoRevelado texto={"Do rabisco\nao *objeto.*"} className="titulo-secao" />
+          <Rotulo num="03">Como criamos</Rotulo>
+          <TextoRevelado texto={"Do rabisco à\nsua *estante.*"} className="titulo-secao" />
         </div>
         <Surgir como="p" className="secao-cab__texto" atraso={0.15}>
-          Não encontrou o que procurava? A gente modela do zero, junto com você. Role para ver a peça ganhar forma.
+          Cada peça Quiwi passa por um processo cuidadoso antes de chegar às lojas. Role para ver uma peça ganhar forma.
         </Surgir>
       </div>
 
@@ -222,7 +222,7 @@ export default function Processo() {
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.6, ease: EASE, delay: 0.25 }}
                   >
-                    <IconeCheck /> Pronto para envio
+                    <IconeCheck /> Disponível nas lojas
                   </motion.span>
                 )}
               </AnimatePresence>

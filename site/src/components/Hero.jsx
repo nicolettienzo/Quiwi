@@ -219,14 +219,13 @@ export default function Hero({ pronto }) {
         </motion.p>
         <Titulo ativo={pronto} />
         <motion.p className="hero__texto" {...entrar(0.95)}>
-          Criamos peças 3D com personalidade, do primeiro rabisco ao objeto na sua mão. Escolha nas nossas lojas
-          ou traga a sua ideia para a gente modelar.
+          Criamos peças 3D com personalidade, pensadas em cada detalhe, do primeiro rabisco ao objeto na sua mão.
+          Conheça a Quiwi e encontre suas favoritas nas nossas lojas.
         </motion.p>
         <motion.div className="hero__acoes" {...entrar(1.08)}>
           <BotaoMagnetico href="#lojas">Ver as lojas</BotaoMagnetico>
-          <BotaoMagnetico href="#pedido" variante="vidro">
-            <span className="so-largo">Pedir projeto personalizado</span>
-            <span className="so-estreito">Pedir projeto</span>
+          <BotaoMagnetico href="#sobre" variante="vidro">
+            Conheça a Quiwi
           </BotaoMagnetico>
         </motion.div>
       </motion.div>

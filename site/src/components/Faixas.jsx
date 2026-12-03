@@ -58,7 +58,7 @@ export default function Faixas() {
       <div className="faixas__a">
         <Linha
           className="faixa--kiwi"
-          itens={["Modelagem 3D", "Peças autorais", "Projetos sob medida", "Presentes únicos", "Decoração", "Colecionáveis"]}
+          itens={["Modelagem 3D", "Peças autorais", "Design brasileiro", "Presentes únicos", "Decoração", "Colecionáveis"]}
         />
       </div>
       <div className="faixas__b">
@@ -66,7 +66,7 @@ export default function Faixas() {
           className="faixa--tinta"
           direcao={-1}
           velocidade={45}
-          itens={["Do rabisco ao objeto", "Prévias antes de produzir", "Acabamento caprichado", "Feito no Brasil"]}
+          itens={["Do rabisco ao objeto", "Acabamento caprichado", "TikTok Shop e Shopee", "Feito no Brasil"]}
         />
       </div>
     </section>

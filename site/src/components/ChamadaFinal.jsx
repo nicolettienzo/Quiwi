@@ -4,6 +4,8 @@ import { Rotulo, Surgir, TextoRevelado } from "./ui/Revelar";
 import { BotaoMagnetico } from "./ui/BotaoMagnetico";
 import { GradienteVivo } from "./ui/GradienteVivo";
 import { Simbolo } from "../brand/Logo";
+import { CONFIG } from "../config";
+import { IconeShopee, IconeTikTok } from "./ui/Icones";
 
 export default function ChamadaFinal() {
   const ref = useRef(null);
@@ -20,14 +22,14 @@ export default function ChamadaFinal() {
         <Simbolo />
       </motion.div>
       <div className="wrap final__conteudo">
-        <Rotulo>Vamos criar?</Rotulo>
-        <TextoRevelado como="h2" texto={"Sua próxima peça\nfavorita ainda\nnão existe."} className="final__titulo" passo={0.05} />
+        <Rotulo>Vamos às compras?</Rotulo>
+        <TextoRevelado como="h2" texto={"Sua próxima peça\nfavorita está nas\nnossas lojas."} className="final__titulo" passo={0.05} />
         <Surgir className="final__acoes" atraso={0.3}>
-          <BotaoMagnetico href="#pedido" variante="escuro">
-            Pedir projeto
+          <BotaoMagnetico href={CONFIG.links.tiktok} variante="escuro" icone={<IconeTikTok />}>
+            TikTok Shop
           </BotaoMagnetico>
-          <BotaoMagnetico href="#lojas" variante="contorno">
-            Ver as lojas
+          <BotaoMagnetico href={CONFIG.links.shopee} variante="contorno" icone={<IconeShopee />}>
+            Shopee
           </BotaoMagnetico>
         </Surgir>
       </div>

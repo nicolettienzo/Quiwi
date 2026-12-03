@@ -100,7 +100,7 @@ export default function Lojas() {
       <div className="wrap">
         <div className="secao-cab">
           <div>
-            <Rotulo num="02">Onde comprar</Rotulo>
+            <Rotulo num="04">Onde comprar</Rotulo>
             <TextoRevelado texto={"Escolha onde\n*comprar.*"} className="titulo-secao" />
           </div>
           <Surgir como="p" className="secao-cab__texto" atraso={0.15}>

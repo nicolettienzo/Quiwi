@@ -1,22 +1,12 @@
-import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { linkWhatsApp } from "../config";
 import { IconeWhatsApp } from "./ui/Icones";
 
+/** Único canal de contato direto do site: botão flutuante do WhatsApp */
 export default function BotaoWhatsApp({ pronto }) {
-  // Some enquanto o formulário de pedido está na tela (ele já leva ao WhatsApp)
-  const [noFormulario, setNoFormulario] = useState(false);
-  useEffect(() => {
-    const alvo = document.querySelector(".form");
-    if (!alvo) return;
-    const io = new IntersectionObserver(([e]) => setNoFormulario(e.isIntersecting), { threshold: 0.15 });
-    io.observe(alvo);
-    return () => io.disconnect();
-  }, []);
-
   return (
     <AnimatePresence>
-      {pronto && !noFormulario && (
+      {pronto && (
         <motion.a
           className="zap"
           href={linkWhatsApp()}
@@ -30,7 +20,7 @@ export default function BotaoWhatsApp({ pronto }) {
           whileFocus="aberto"
           variants={{
             oculto: { scale: 0, opacity: 0, transition: { duration: 0.25 } },
-            visivel: { scale: 1, opacity: 1, transition: { type: "spring", stiffness: 260, damping: 18 } },
+            visivel: { scale: 1, opacity: 1, transition: { type: "spring", stiffness: 260, damping: 18, delay: 1.2 } },
             aberto: { scale: 1, opacity: 1 },
           }}
         >

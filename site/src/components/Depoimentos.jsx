@@ -109,7 +109,7 @@ export default function Depoimentos() {
             <TextoRevelado texto={"Quem já tem\numa *Quiwi.*"} className="titulo-secao" />
           </div>
           <Surgir como="p" className="secao-cab__texto" atraso={0.15}>
-            Opiniões reais de quem comprou nas nossas lojas ou encomendou um projeto personalizado.
+            Opiniões reais de quem já comprou nas nossas lojas.
           </Surgir>
         </div>
         {lista.length ? <Mural lista={lista} /> : <Convite />}
